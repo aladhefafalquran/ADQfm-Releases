@@ -8,11 +8,15 @@ It contains **no source code and no signing keys** — only release APKs and not
 
 ---
 
+<p align="center">
+  <img src="icons/tqwa.png" width="128" alt="TQWA app icon">
+</p>
+
 ## 📱 TQWA — Quran Radio
 
 [![Download TQWA 1.7 test APK](https://img.shields.io/badge/Download-TQWA%201.7%20test%20APK-d4a94e?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aladhefafalquran/ADQfm-Releases/releases/download/tqwa-v1.7-test.1/TQWA-1.7-test.apk)
 
-- **Download:** [TQWA-1.7-test.apk](https://github.com/aladhefafalquran/ADQfm-Releases/releases/download/tqwa-v1.7-test.1/TQWA-1.7-test.apk) (9.0 MB)
+- **Download:** [TQWA-1.7-test.apk](https://github.com/aladhefafalquran/ADQfm-Releases/releases/download/tqwa-v1.7-test.1/TQWA-1.7-test.apk) (9.7 MB)
 - **Version:** 1.7 (versionCode 7) · Android 6.0+ (API 23+) · targetSdk 36
 - **Package:** `com.adqfm.tqwa.debug` — this test build installs **alongside** the
   Google Play version of TQWA and does **not** replace it or touch its downloads.
@@ -20,7 +24,7 @@ It contains **no source code and no signing keys** — only release APKs and not
 - **Test build (debug-signed).** If you previously installed a different TQWA
   test/debug build and Android reports a signature conflict, uninstall the old
   test copy first. The Play app does not need to be removed.
-- **SHA-256:** `81966450067338bb025542c85d9b9cd17da0eb8b360af20529342a9358f0385e`
+- **SHA-256:** `78d25e6864ef3e1408ee2baac37e5c27762f039c188c1dd7e842514874a93b2e`
 - [Release notes](https://github.com/aladhefafalquran/ADQfm-Releases/releases/tag/tqwa-v1.7-test.1)
 
 ### What's fixed in TQWA 1.7
@@ -39,11 +43,16 @@ It contains **no source code and no signing keys** — only release APKs and not
   playback work.
 - **Downloads & offline playback fixed:** downloads persist across restarts, play
   offline from the real local file, and delete cleanly (including the file).
+- **Official TQWA app icon** (adaptive + legacy densities, replacing the placeholder).
 - **UI:** bundled offline icons (no CDN), wide-screen navigation, translations
   and Arabic restore, light theme persistence, Android 15/16 edge-to-edge layout,
   rotation without recreating the WebView.
 
 ---
+
+<p align="center">
+  <img src="icons/prayertime.png" width="128" alt="PrayerTime app icon">
+</p>
 
 ## 🕌 PrayerTime — prayer times & Adhan reminders
 
