@@ -56,25 +56,32 @@ It contains **no source code and no signing keys** — only release APKs and not
 
 ## 🕌 PrayerTime — prayer times & Adhan reminders
 
-[![Download PrayerTime 0.3.5 test APK](https://img.shields.io/badge/Download-PrayerTime%200.3.5%20test%20APK-2dd4bf?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aladhefafalquran/ADQfm-Releases/releases/download/prayertime-v0.3.5-test.1/PrayerTime-0.3.5-debug.apk)
+[![Download PrayerTime 0.3.6 test APK](https://img.shields.io/badge/Download-PrayerTime%200.3.6%20test%20APK-2dd4bf?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aladhefafalquran/ADQfm-Releases/releases/download/prayertime-v0.3.6-test.1/PrayerTime-0.3.6-debug.apk)
 
-- **Download:** [PrayerTime-0.3.5-debug.apk](https://github.com/aladhefafalquran/ADQfm-Releases/releases/download/prayertime-v0.3.5-test.1/PrayerTime-0.3.5-debug.apk) (13.0 MB)
-- **Version:** 0.3.5 (versionCode 74) · Android 7.0+ (API 24+) · targetSdk 35
+- **Download:** [PrayerTime-0.3.6-debug.apk](https://github.com/aladhefafalquran/ADQfm-Releases/releases/download/prayertime-v0.3.6-test.1/PrayerTime-0.3.6-debug.apk) (13.0 MB)
+- **Version:** 0.3.6 (versionCode 75) · Android 7.0+ (API 24+) · targetSdk 35
 - **Package:** `net.adqfm.prayertime` (debug-signed test build). If installation
   fails with a signature conflict, uninstall the previous PrayerTime copy first.
-- **SHA-256:** `61423df2860a9bae72b4c2c65ff299f782b79cf94b5ad8414326b54973cf3f98`
-- [Release notes](https://github.com/aladhefafalquran/ADQfm-Releases/releases/tag/prayertime-v0.3.5-test.1)
+- **SHA-256:** `6066b4b8b5155790dfeb2eab0155367fddb5bfc28026b0bc775f1ffb7bae172f`
+- [Release notes](https://github.com/aladhefafalquran/ADQfm-Releases/releases/tag/prayertime-v0.3.6-test.1)
 
-### What's fixed in PrayerTime 0.3.5
+### What's fixed in PrayerTime 0.3.6
 
-- **Default reminder sound is the short Adhan clip** ("Adhan (short)" /
-  "أذان قصير") again; a manually selected Adhan is preserved.
-- **No alarm-style vibration:** the adhan plays once at prayer time instead of
-  looping a vibration until Stop.
-- The adhan notification channel has vibration disabled, and the alert uses the
-  reminder category instead of alarm.
-- Notification icon remains the white crescent; reliable Stop fixes remain.
-- Selecting the explicit "Silent" sound option still posts a silent notification.
+- **Adhan fires on time:** the 1-minute widget refresh and 5-minute tile
+  keep-alive alarms no longer use `setExactAndAllowWhileIdle` (they were
+  draining the per-app Doze quota and pushing the adhan 3–4 minutes late).
+  The adhan itself now uses `setAlarmClock()`, which Doze never defers; the
+  system alarm icon shows while the next adhan is pending.
+- **Alarms survive reboots, app updates, clock/timezone changes and exact-alarm
+  permission changes** — even when the persistent tile is off.
+- **Tile can restart from the background** on Android 8+ (foreground-service
+  PendingIntents), and a refused adhan service start posts an alert
+  notification instead of crashing.
+- **Daily API refresh accuracy:** adhan times no longer pick up the current
+  seconds value (0–59 s late), invalid/empty time zones no longer fall back to
+  GMT, and `Etc/GMT+3`-style zones are sent correctly.
+- Widgets update only while a widget is actually on the home screen; future
+  prayer days use DST-safe calendar arithmetic (7-day buffer).
 
 ---
 
